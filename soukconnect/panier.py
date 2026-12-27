@@ -5,13 +5,13 @@ from __future__ import annotations
 from decimal import Decimal
 
 from soukconnect.client import Client
-from soukconnect.produit import Produit, verifier_quantite
+from soukconnect.produit import ProduitEnStock, verifier_quantite
 
 
 class LignePanier:
     """Un produit et sa quantité dans le panier."""
 
-    def __init__(self, produit: Produit, quantite: int):
+    def __init__(self, produit: ProduitEnStock, quantite: int):
         verifier_quantite(quantite)
         self.produit = produit
         self.quantite = quantite
@@ -42,7 +42,7 @@ class Panier:
     def lignes(self) -> tuple[LignePanier, ...]:
         return tuple(self._lignes.values())
 
-    def quantite_de(self, produit: Produit) -> int:
+    def quantite_de(self, produit: ProduitEnStock) -> int:
         """Quantité de ce produit dans le panier (0 s'il n'y est pas)."""
         # 1. On cherche la ligne grâce au SKU. .get() renvoie None si la clé n'existe pas
         #    (alors qu'un simple [] lèverait une KeyError).
@@ -53,7 +53,7 @@ class Panier:
         # 3. Sinon, on renvoie la quantité de la ligne.
         return ligne.quantite
 
-    def ajouter(self, produit: Produit, quantite: int = 1) -> None:
+    def ajouter(self, produit: ProduitEnStock, quantite: int = 1) -> None:
         """Ajoute ou cumule ; lève StockInsuffisant si le total dépasse le stock."""
         # 1. D'abord on refuse les quantités absurdes (0, négatif, pas un entier...).
         verifier_quantite(quantite)
@@ -67,7 +67,7 @@ class Panier:
         # 4. Tout est bon : on crée (ou on remplace) la ligne avec la nouvelle quantité.
         self._lignes[produit.sku] = LignePanier(produit, total)
 
-    def retirer(self, produit: Produit, quantite: int | None = None) -> None:
+    def retirer(self, produit: ProduitEnStock, quantite: int | None = None) -> None:
         """Retire une quantité, ou toute la ligne si quantite vaut None ; KeyError si absent."""
         # 1. On récupère la ligne. Avec [], si le SKU est absent Python lève
         #    tout seul une KeyError : c'est exactement ce que demande l'énoncé.
@@ -87,7 +87,7 @@ class Panier:
         else:
             ligne.quantite = restant
 
-    def changer_quantite(self, produit: Produit, quantite: int) -> None:
+    def changer_quantite(self, produit: ProduitEnStock, quantite: int) -> None:
         """Fixe la quantité d'une ligne existante (KeyError si le produit est absent)."""
         # 1. La nouvelle quantité doit être valide (entier strictement positif).
         verifier_quantite(quantite)
