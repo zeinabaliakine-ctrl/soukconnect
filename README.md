@@ -8,7 +8,7 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 | Nom | Compte GitHub | Rôle au TP1 |
 |---|---|---|
 | Aly akine Zeinab | zeinabaliakine-ctrl | pilote |
-Pas de binome, relecture par moi meme
+Pas de binome, travail individuel et relecture par le pilote
 
 ## Installer le projet
 
