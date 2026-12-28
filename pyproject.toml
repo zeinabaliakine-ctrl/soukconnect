@@ -19,3 +19,10 @@ target-version = "py312"
 select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
 # N818 impose le suffixe « Error » aux exceptions : nos noms métier sont en français.
 ignore = ["N818"]
+[tool.coverage.run]
+source = ["soukconnect"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80

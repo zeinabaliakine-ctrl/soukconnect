@@ -42,3 +42,4 @@ class RemiseCodePromo:
 
     def appliquer(self, montant: Decimal) -> Decimal:
         return montant - self.code.remise(montant, self.aujourd_hui)
+
