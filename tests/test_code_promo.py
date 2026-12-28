@@ -18,3 +18,5 @@ def test_la_remise_est_arrondie_au_centime():
     ) == Decimal("15.00")
 
 
+def test_le_code_est_normalise_en_majuscules():
+    assert CodePromo("  ramadan15 ", 15).code == "RAMADAN15"
