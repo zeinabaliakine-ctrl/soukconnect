@@ -41,10 +41,12 @@ IA.md          journal d'utilisation de l'IA
 ## Avancement
 
 - [x] TP1 · Environnement et Git
-- [ ] TP2 · Modèle objet
-- [ ] TP3 · Héritage et interfaces
-- [ ] TP4 · Structures linéaires
-- [ ] TP5 · Arbres et complexité
-- [ ] TP6 · Tests et qualité
+- [x] TP2 · Modèle objet
+- [x] TP3 · Héritage et interfaces
+- [x] TP4 · Structures linéaires
+- [x] TP5 · Arbres et complexité
+- [x] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
+
+![alt text](image.png)
