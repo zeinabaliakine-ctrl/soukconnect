@@ -24,15 +24,15 @@ class CodePromo:
         return arrondir(sous_total * Decimal(self.pourcentage) / Decimal("100"))
 
     def __post_init__(self) -> None:
-     code = self.code.strip().upper()
+        code = self.code.strip().upper()
 
-     if not 1 <= self.pourcentage <= 50:
-        raise ValueError("Pourcentage invalide")
+        if not 1 <= self.pourcentage <= 50:
+            raise ValueError("Pourcentage invalide")
 
-     if not re.fullmatch(r"[A-Z0-9]{4,20}", code):
-        raise ValueError("Code promo invalide")
+        if not re.fullmatch(r"[A-Z0-9]{4,20}", code):
+            raise ValueError("Code promo invalide")
 
-     object.__setattr__(self, "code", code)
+        object.__setattr__(self, "code", code)
 
 
 @dataclass(frozen=True)
@@ -42,4 +42,3 @@ class RemiseCodePromo:
 
     def appliquer(self, montant: Decimal) -> Decimal:
         return montant - self.code.remise(montant, self.aujourd_hui)
-
