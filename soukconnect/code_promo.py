@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
+from soukconnect.exceptions import CodePromoInvalide
 from soukconnect.outils import arrondir
 
 
@@ -10,9 +11,13 @@ from soukconnect.outils import arrondir
 class CodePromo:
     code: str
     pourcentage: int
+    expire_le: date | None = None
 
-    def remise(self, sous_total: Decimal, _aujourd_hui: date) -> Decimal:
-       return arrondir(sous_total * Decimal(self.pourcentage) / Decimal("100"))
+    def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
+        if self.expire_le is not None and aujourd_hui > self.expire_le:
+            raise CodePromoInvalide("Code promo expiré")
+
+        return arrondir(sous_total * Decimal(self.pourcentage) / Decimal("100"))
 
     def __post_init__(self) -> None:
      code = self.code.strip().upper()
