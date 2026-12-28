@@ -33,3 +33,12 @@ class CodePromo:
         raise ValueError("Code promo invalide")
 
      object.__setattr__(self, "code", code)
+
+
+@dataclass(frozen=True)
+class RemiseCodePromo:
+    code: CodePromo
+    aujourd_hui: date
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        return montant - self.code.remise(montant, self.aujourd_hui)
