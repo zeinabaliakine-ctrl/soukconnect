@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -14,4 +15,12 @@ class CodePromo:
        return arrondir(sous_total * Decimal(self.pourcentage) / Decimal("100"))
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "code", self.code.strip().upper())
+     code = self.code.strip().upper()
+
+     if not 1 <= self.pourcentage <= 50:
+        raise ValueError("Pourcentage invalide")
+
+     if not re.fullmatch(r"[A-Z0-9]{4,20}", code):
+        raise ValueError("Code promo invalide")
+
+     object.__setattr__(self, "code", code)
