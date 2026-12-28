@@ -52,9 +52,7 @@ class ArbrePrix:
                     return
                 noeud = noeud.droite
 
-    def rechercher_intervalle(
-        self, prix_min: Decimal, prix_max: Decimal
-    ) -> list[Produit]:
+    def rechercher_intervalle(self, prix_min: Decimal, prix_max: Decimal) -> list[Produit]:
         """Produits dans l'intervalle, triés par prix."""
         resultat: list[Produit] = []
         pile: list[_Noeud] = []

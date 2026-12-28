@@ -50,9 +50,7 @@ class Categorie:
 
     def nombre_produits(self) -> int:
         """Produits de la catégorie et de toutes ses sous-catégories."""
-        return len(self._produits) + sum(
-            enfant.nombre_produits() for enfant in self._enfants
-        )
+        return len(self._produits) + sum(enfant.nombre_produits() for enfant in self._enfants)
 
     def valeur_stock(self) -> Decimal:
         """Valeur du stock de la catégorie et de ses sous-catégories."""

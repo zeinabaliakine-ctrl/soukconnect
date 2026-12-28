@@ -168,6 +168,7 @@ class ProduitEnStock(Produit):
             f"prix=Decimal('{self.prix}'), stock={self._stock})"
         )
 
+
 class ProduitSurMesure(Produit):
     """Produit fabriqué à la commande (tapis sur mesure) : pas de stock, toujours disponible."""
 

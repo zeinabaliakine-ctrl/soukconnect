@@ -123,9 +123,7 @@ class PaiementLivraison(MoyenPaiement):
         self._verifier_montant(montant)
         # 2. Au-delà du plafond, le livreur ne prend pas le risque de transporter l'argent.
         if montant > self.PLAFOND:
-            raise PaiementRefuse(
-                f"Paiement à la livraison limité à {formater_prix(self.PLAFOND)}"
-            )
+            raise PaiementRefuse(f"Paiement à la livraison limité à {formater_prix(self.PLAFOND)}")
         # 3. Sinon, on renvoie un reçu : encaisse=False car c'est le livreur qui encaissera.
         return RecuPaiement(self.libelle, montant, "À encaisser par le livreur", encaisse=False)
 
